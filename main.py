@@ -4,7 +4,7 @@ import requests
 args = sys.argv
 default = 0
 
-# Main function Helpers
+# Main Helper functions
 def make_request(model , prompt):
     return prompt
 
@@ -16,9 +16,12 @@ def lts(lists):
 try :
     if "--ask" == args[1]:
         print(make_request(default , lts(args[2:])))
+    elif "--help" == args[1]:
+        print("""
+        s7d0 V0
+        no working commands yet
+        """)
     else :
-        print("Unknown Command")
+        print(make_request(default , lts(args[1:])))
 except:
-    print("You Forgot The Command and Prompt")
-
-# currently i'm testing outputs no features yet trying to use simple libs
+    print("You Forgot The Command or Prompt")
